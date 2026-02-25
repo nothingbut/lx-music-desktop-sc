@@ -39,7 +39,7 @@
                 <div v-else class="num">{{ index + 1 }}</div>
               </transition>
             </div>
-            <div class="list-item-cell no-select num" style="flex: 0 0 5%;">{{ item.metadata.musicInfo?.meta?.trackNo || '--' }}</div>
+            <div class="list-item-cell no-select num" style="flex: 0 0 5%;">{{ item.metadata.musicInfo.meta?.trackNo || '--' }}</div>
             <div class="list-item-cell auto name">
               <span class="select name" :aria-label="getName(item)">{{ getName(item) }}</span>
             </div>
