@@ -9,9 +9,10 @@
           <thead>
             <tr>
               <th class="num" style="width: 5%;">#</th>
+              <th class="num" style="width: 5%;">{{ $t('music_track_number') }}</th>
               <th class="nobreak">{{ $t('music_name') }}</th>
-              <th class="nobreak" style="width: 20%;">{{ $t('download__progress') }}</th>
-              <th class="nobreak" style="width: 22%;">{{ $t('download__status') }}</th>
+              <th class="nobreak" style="width: 18%;">{{ $t('download__progress') }}</th>
+              <th class="nobreak" style="width: 20%;">{{ $t('download__status') }}</th>
               <th class="nobreak" style="width: 10%;">{{ $t('download__quality') }}</th>
               <th class="nobreak" style="width: 13%;">{{ $t('action') }}</th>
             </tr>
@@ -38,11 +39,12 @@
                 <div v-else class="num">{{ index + 1 }}</div>
               </transition>
             </div>
+            <div class="list-item-cell no-select num" style="flex: 0 0 5%;">{{ item.metadata.musicInfo?.meta?.trackNo || '--' }}</div>
             <div class="list-item-cell auto name">
               <span class="select name" :aria-label="getName(item)">{{ getName(item) }}</span>
             </div>
-            <div class="list-item-cell" style="flex: 0 0 20%;">{{ item.progress }}%<span v-if="item.status == downloadStatus.RUN && item.speed"> - {{ item.speed }}/s</span></div>
-            <div class="list-item-cell" style="flex: 0 0 22%;" :aria-label="item.statusText">{{ item.statusText }}</div>
+            <div class="list-item-cell" style="flex: 0 0 18%;">{{ item.progress }}%<span v-if="item.status == downloadStatus.RUN && item.speed"> - {{ item.speed }}/s</span></div>
+            <div class="list-item-cell" style="flex: 0 0 20%;" :aria-label="item.statusText">{{ item.statusText }}</div>
             <div class="list-item-cell" style="flex: 0 0 10%;">{{ getTypeName(item.metadata.quality) }}</div>
             <div class="list-item-cell" style="flex: 0 0 13%; padding-left: 0; padding-right: 0;">
               <material-list-buttons
