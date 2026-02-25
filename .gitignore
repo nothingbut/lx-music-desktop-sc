@@ -71,3 +71,7 @@ publish/assets
 publish/utils/githubToken.js
 
 src/**/*-internal.js
+.DS_Store
+.kiro
+*.lock
+package-lock.json
