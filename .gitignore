@@ -75,3 +75,7 @@ src/**/*-internal.js
 .kiro
 *.lock
 package-lock.json
+
+# Claude Code & oh-my-claudecode
+.claude/
+.omc/
